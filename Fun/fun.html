@@ -230,23 +230,20 @@ button{font-family:var(--f)}
     s.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(30+Math.random()*65)+'%;--s:'+(2+Math.random()*3).toFixed(1)+'px;--t:'+(9+Math.random()*8).toFixed(1)+'s;--d:-'+(Math.random()*12).toFixed(1)+'s;--dx:'+(Math.random()*120-60).toFixed(0)+'px';
     motes.appendChild(s);
   }
-
-  /* ============================ EDIT THESE ============================ */
-  // 1) Where each character goes when clicked (your GitHub pages).
-  //    Leave '' to open the built-in placeholder page instead.
-  //    Example: 'https://YOUR-USERNAME.github.io/personal-site/'
+/* ============================ EDIT THESE ============================ */
+  // 1) Where each character goes when clicked (rooted so /fun/ doesn't 404).
   const CHARACTER_LINKS={
-    personal:'personal.html',
-    professional:'professional.html'
+    personal:'/personal/',
+    professional:'/about/'
   };
   const OPEN_IN_NEW_TAB=false;
 
   // 2) Your socials (Contact page)
   const SOCIALS={
-    instagram:'https://instagram.com/yourhandle',
-    linkedin:'https://www.linkedin.com/in/yourname',
-    email:'you@example.com',
-    github:'https://github.com/yourname'
+    instagram:'https://instagram.com/liverpoolfc',
+    linkedin:'https://www.linkedin.com/in/anotidakudamagocha/',
+    email:'kudakwashemagocha34@gmail.com',
+    github:'https://github.com/notkuda'
   };
 
   // 3) Where the V-Bucks page sends people. The dollar amount is added to the end,
@@ -255,14 +252,14 @@ button{font-family:var(--f)}
   const tipLink=usd=>TIP_URL.replace(/\/+$/,'')+'/'+usd;
 
   // 4) Outfits for the Locker. Outfit 1 is the current character. For outfits 2 and 3,
-  //    put your PNG (transparent background) next to this file, e.g. 'images/personal-2.png'
-  //    Leave src '' for an empty slot.
+  //    put your PNG (transparent background) inside /fun/images/ (or root /images/)
+  //    and reference it with a leading slash so relative paths stay predictable.
   const OUTFITS={
     personal:[{name:'OUTFIT 1',src:''},{name:'OUTFIT 2',src:''},{name:'OUTFIT 3',src:''}],
     professional:[{name:'OUTFIT 1',src:''},{name:'OUTFIT 2',src:''},{name:'OUTFIT 3',src:''}]
   };
 
-  // 5) Top-left buttons: '' opens the built-in panel, or put a full URL to go there instead
+  // 5) Top-left buttons: '' opens the built-in panel, or put '/' to jump back to the classic home page
   const NAV_LINKS={play:'',contact:'',locker:'',vbucks:''};
   /* =================================================================== */
 
@@ -353,7 +350,6 @@ button{font-family:var(--f)}
   }
   CHARS.forEach(c=>{const i=equipped[c];if(i>0&&srcOf(c,i)){const t2=new Image();t2.onload=()=>{showOutfit(c,srcOf(c,i));buildLocker()};t2.onerror=()=>{equipped[c]=0};t2.src=srcOf(c,i)}});
   buildLocker();
-
 
 })();
 </script>
